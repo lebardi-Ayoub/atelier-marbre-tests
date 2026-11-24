@@ -1,0 +1,94 @@
+security:
+    password_hashers:
+        App\Entity\User:
+            algorithm: auto
+
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+    firewalls:
+        dev:
+            pattern: ^/(_profiler|_wdt|css|images|js)/
+            security: false
+
+        # =====================================================
+        # LOGIN — JWT + RATE LIMITING
+        # =====================================================
+        login:
+            pattern: ^/api/login_check$
+            stateless: true
+            provider: app_user_provider
+            json_login:
+                check_path: /api/login_check
+                username_path: email
+                password_path: password
+                success_handler: lexik_jwt_authentication.handler.authentication_success
+                failure_handler: lexik_jwt_authentication.handler.authentication_failure
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+
+        # =====================================================
+        # API — JWT stateless
+        # =====================================================
+        api:
+            pattern: ^/api
+            stateless: true
+            provider: app_user_provider
+            jwt: ~
+
+    access_control:
+        # =====================================================
+        # PUBLIC — bla authentication
+        # =====================================================
+        - { path: ^/api/login_check$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/register$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/docs, roles: PUBLIC_ACCESS }
+        - { path: ^/api/commandes/tracking/, methods: [GET], roles: PUBLIC_ACCESS } # 👈 Tracking public
+        - { path: ^/api/atelier/status/\d+$, methods: [GET], roles: PUBLIC_ACCESS }
+        - { path: ^/api/abonnements$, methods: [GET], roles: PUBLIC_ACCESS }
+
+        # =====================================================
+        # ADMIN ONLY
+        # =====================================================
+        - { path: ^/api/admin, roles: ROLE_ADMIN }
+        - { path: ^/api/users, roles: ROLE_ADMIN }
+
+        # =====================================================
+        # ATELIER SPECIFIC
+        # =====================================================
+        - { path: ^/api/atelier/me$, roles: ROLE_ATELIER }
+        - { path: ^/api/atelier/dashboard$, roles: ROLE_ATELIER }
+        - { path: ^/api/atelier/users, roles: [ROLE_ADMIN, ROLE_ATELIER] } # 👈 ZIDNA HEDHA (Gestion des employés)
+
+        # =====================================================
+        # COMMANDES (ADMIN, ATELIER, CLIENT)
+        # =====================================================
+        - { path: ^/api/commandes, roles: [ROLE_ADMIN, ROLE_ATELIER, ROLE_CLIENT] }
+
+        # =====================================================
+        # ATELIER + ADMIN — CRUD mte3 atelier
+        # =====================================================
+        - { path: ^/api/atelier, roles: [ROLE_ADMIN, ROLE_ATELIER] }
+        - { path: ^/api/clients, roles: [ROLE_ADMIN, ROLE_ATELIER] }
+        - { path: ^/api/stock, roles: [ROLE_ADMIN, ROLE_ATELIER] }
+        - { path: ^/api/payment, roles: [ROLE_ADMIN, ROLE_ATELIER] }
+        - { path: ^/api/paiement, roles: [ROLE_ADMIN, ROLE_ATELIER] }
+        - { path: ^/api/notifications, roles: [ROLE_ADMIN, ROLE_ATELIER] }
+        - { path: ^/api/upload, roles: [ROLE_ADMIN, ROLE_ATELIER] }
+        - { path: ^/api/abonnements, roles: [ROLE_ADMIN, ROLE_ATELIER] }
+
+        # =====================================================
+        # AUTHENTICATED (CLIENT wala ay wa7ed m3a JWT)
+        # =====================================================
+        - { path: ^/api/change-password$, roles: IS_AUTHENTICATED_FULLY }
+        - { path: ^/api/profile, roles: IS_AUTHENTICATED_FULLY }
+        - { path: ^/api/contact$, methods: [POST], roles: PUBLIC_ACCESS }
+
+        # =====================================================
+        # CATCH ALL — ay /api wa7ed akhor
+        # =====================================================
+        - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }

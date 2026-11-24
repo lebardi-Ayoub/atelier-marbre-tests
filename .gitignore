@@ -1,14 +1,51 @@
+# Dependencies
 node_modules/
 vendor/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+.env.local.php
+# JWT private key
+**/private.pem
+
+# Other private keys and certificates
+*.key
+*.p12
+*.pfx
+
+# Logs
 *.log
-.DS_Store
-coverage/
+
+# Symfony generated files
+**/var/cache/
+**/var/log/
+
+# Build files
 dist/
 build/
+coverage/
+test-results/
+
+# Python
 __pycache__/
 *.pyc
+
+# IDE and system
 .idea/
 .vscode/
-test-results/
+.DS_Store
+
+# Project temporary files
 structure.txt
+
+# Database backups
+*.sql
+*.sql.gz
+# JWT keys anywhere in the project
+**/private.pem
+
+# Symfony uploads (runtime data)
+app/backend/public/uploads/*
+!app/backend/public/uploads/.gitkeep

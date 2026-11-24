@@ -1,0 +1,11 @@
+api_platform:
+    title: Hello API Platform
+    version: 1.0.0
+
+    enable_swagger: true
+    enable_swagger_ui: true
+
+    defaults:
+        stateless: true
+        cache_headers:
+            vary: ['Content-Type', 'Authorization', 'Origin']
