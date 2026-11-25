@@ -1,13 +1,17 @@
-# Semaine 2 - À compléter
+# Semaine 2 — Authentification et gestion des utilisateurs
 
-## Objectifs
-Présenter les objectifs et les activités réalisés durant cette semaine.
+## Objectif
+Mettre en place le système d'authentification et la gestion des utilisateurs selon leurs rôles.
 
-## Travaux réalisés
-Informations à compléter à partir des activités réellement effectuées.
+## Travaux prévus selon le cahier des charges
+- Étude du fonctionnement de l'inscription et de la connexion.
+- Définition des rôles et des profils utilisateurs.
+- Préparation de l'authentification avec JWT.
+- Définition des règles de protection des routes.
+- Organisation des accès selon le rôle de l'utilisateur.
 
-## Livrables
-À préciser.
+## Livrable attendu
+Une base d'authentification permettant de gérer les utilisateurs et leurs accès.
 
-## Historique Git
-Aucun commit identifié dans l'historique actuel pour cette semaine.
+## Référence
+Cahier des charges — Sprint 1 : Authentification et utilisateurs.
